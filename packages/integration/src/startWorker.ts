@@ -13,8 +13,7 @@ export const startWorker = async (rpc) => {
     configurable: true,
     value: rpc,
   })
-  const module = await import(workerUrl)
-  const { commandMap } = module
+  const { commandMap } = await import(workerUrl)
   return {
     execute(commandId, ...args) {
       const command = commandMap[commandId]

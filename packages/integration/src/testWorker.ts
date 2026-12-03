@@ -4,22 +4,20 @@
 import { startWorker } from './startWorker.ts'
 
 export const testWorker = async ({ execMap }) => {
-  const invocations = []
+  const invocations: (readonly unknown[])[] = []
   const rpc = {
-    invoke(...args) {
-      // @ts-ignore
-      invocations.push(args)
-      if (execMap[args[0]]) {
-        return execMap[args[0]](...args.slice(1))
+    invoke(command: string, ...args: readonly unknown[]) {
+      invocations.push([command, ...args])
+      if (execMap[command]) {
+        return execMap[command](...args)
       }
-      throw new Error(`unknown command ${args[0]}`)
+      throw new Error(`unknown command ${command}`)
     },
   }
   const worker = await startWorker(rpc)
   return {
-    execute(...args) {
-      // @ts-ignore
-      return worker.execute(...args)
+    execute(command: string, ...args: readonly unknown[]) {
+      return worker.execute(command, ...args)
     },
     invocations,
   }

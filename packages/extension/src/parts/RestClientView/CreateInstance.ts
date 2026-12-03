@@ -135,7 +135,7 @@ export const createInstanceWithDependencies = async (
   let disposed = false
   let requestId = 0
   const requestRerender = (): void => {
-    if (!context?.requestRerender || disposed) {
+    if (disposed || !context?.requestRerender) {
       return
     }
     void context.requestRerender()
@@ -176,10 +176,12 @@ export const createInstanceWithDependencies = async (
             state.error = getErrorMessage(requestError)
           }
         }
-        if (currentRequestId === requestId && !disposed) {
-          state.loading = false
-          requestRerender()
+        if (currentRequestId !== requestId || disposed) {
+          return
         }
+
+        state.loading = false
+        requestRerender()
       })()
     },
     render(): readonly VirtualDomNode[] {
