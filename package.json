@@ -27,7 +27,7 @@
     "printWidth": 130
   },
   "devDependencies": {
-    "@lvce-editor/eslint-config": "^19.0.1",
+    "@lvce-editor/eslint-config": "^19.1.0",
     "@types/node": "^22.15.18",
     "eslint": "^10.11.0",
     "jest": "^29.7.0",

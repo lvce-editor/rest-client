@@ -10,6 +10,7 @@
     "test": "node --unhandled-rejections=warn --experimental-vm-modules ../../node_modules/jest/bin/jest.js --detectOpenHandles --forceExit"
   },
   "devDependencies": {
+    "@jest/globals": "29.7.0",
     "@lvce-editor/api": "^8.75.0"
   },
   "jest": {
@@ -28,5 +29,8 @@
         }
       ]
     }
+  },
+  "dependencies": {
+    "@lvce-editor/virtual-dom-worker": "11.25.3"
   }
 }
