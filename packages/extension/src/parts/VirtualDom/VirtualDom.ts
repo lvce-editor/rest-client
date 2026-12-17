@@ -10,11 +10,7 @@ export const textNode = (value: string): TreeNode => ({
   node: text(value),
 })
 
-export const node = (
-  type: number,
-  properties: Readonly<Record<string, unknown>> = {},
-  children: readonly TreeNode[] = [],
-): TreeNode => ({
+export const node = (type: number, properties: Readonly<Record<string, unknown>> = {}, children: readonly TreeNode[] = []): TreeNode => ({
   children,
   node: {
     ...properties,
@@ -23,8 +19,7 @@ export const node = (
   },
 })
 
-export const div = (className: string, children: readonly TreeNode[]): TreeNode =>
-  node(VirtualDomElements.Div, { className }, children)
+export const div = (className: string, children: readonly TreeNode[]): TreeNode => node(VirtualDomElements.Div, { className }, children)
 
 export const button = (name: string, label: string, className: string, disabled = false): TreeNode =>
   node(

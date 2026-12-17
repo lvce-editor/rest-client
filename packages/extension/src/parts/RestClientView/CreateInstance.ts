@@ -98,11 +98,7 @@ const render = (state: RestClientState): readonly VirtualDomNode[] => {
   const methodOptions = getMethods(state.method)
   const methodSelect = Dom.select('method', state.method, methodOptions)
   const root = Dom.div('RestClient', [
-    Dom.div('RestClientForm', [
-      methodSelect,
-      Dom.input('url', state.url),
-      Dom.button('run', 'Run', 'RestClientRunButton', !state.url),
-    ]),
+    Dom.div('RestClientForm', [methodSelect, Dom.input('url', state.url), Dom.button('run', 'Run', 'RestClientRunButton', !state.url)]),
     ...(state.error ? [Dom.div('RestClientError', [Dom.textNode(state.error)])] : []),
     ...(state.loading ? [Dom.div('RestClientLoading', [Dom.textNode('Running request…')])] : []),
     renderResponse(state.response),

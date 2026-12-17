@@ -27,11 +27,7 @@ fs.cpSync(join(extension, 'media'), join(root, 'dist', 'media'), {
   recursive: true,
 })
 
-await bundleJs(
-  join(restClientWorker, 'src', 'restClientWorkerMain.ts'),
-  join(extension, 'dist', 'restClientWorkerMain.js'),
-  false,
-)
+await bundleJs(join(restClientWorker, 'src', 'restClientWorkerMain.ts'), join(extension, 'dist', 'restClientWorkerMain.js'), false)
 
 await build({
   bundle: true,
