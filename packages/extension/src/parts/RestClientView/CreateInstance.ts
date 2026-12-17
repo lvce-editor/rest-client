@@ -164,14 +164,17 @@ export const createInstanceWithDependencies = async (
       void (async () => {
         try {
           const response = await dependencies.executeRequest(state.method, state.url)
+          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- dispose() can set disposed while the request is awaited
           if (currentRequestId === requestId && !disposed) {
             state.response = response
           }
         } catch (requestError) {
+          // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- dispose() can set disposed while the request is awaited
           if (currentRequestId === requestId && !disposed) {
             state.error = getErrorMessage(requestError)
           }
         }
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- dispose() can set disposed while the request is awaited
         if (currentRequestId !== requestId || disposed) {
           return
         }
