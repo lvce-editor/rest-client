@@ -9,7 +9,7 @@ test.skip('execute', async () => {
   })
   const input = 'GET test://example.com'
   const result = await worker.execute('RestClient.execute', input)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     text: `{"key":"value"}`,
   })
 })
