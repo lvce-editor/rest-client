@@ -30,7 +30,7 @@ test('create instance reads and renders the request for its own uri', async () =
 
   const input = getNodeByClass(instance.render(), 'RestClientUrlInput')
   expect(input).toMatchObject({ value: 'data:text/plain,one' })
-  expect(instance.saveState()).toEqual({
+  expect(instance.saveState()).toStrictEqual({
     method: 'POST',
     uri: 'one.rest',
     url: 'data:text/plain,one',
@@ -70,7 +70,7 @@ test('create instance executes edited requests and renders failures', async () =
   await instance.handleEvent({ name: 'method', type: 'change', value: 'PUT' })
   await instance.handleEvent({ name: 'run', type: 'click' })
 
-  expect(requests).toEqual(['PUT data:text/plain,edited'])
+  expect(requests).toStrictEqual(['PUT data:text/plain,edited'])
   expect(getNodeByClass(instance.render(), 'RestClientResponseBody')).toMatchObject({
     childCount: 1,
   })
@@ -123,7 +123,7 @@ test('disposal prevents pending requests from changing or rerendering the view',
   const beforeRerenders = rerenders
   pending.resolve(response('disposed response'))
   await pending.promise
-  expect(instance.render()).toEqual(before)
+  expect(instance.render()).toStrictEqual(before)
   expect(rerenders).toBe(beforeRerenders)
 })
 
@@ -140,6 +140,6 @@ test('restores saved request state without rereading the original file', async (
       },
     },
   )
-  expect(instance.saveState()).toEqual({ method: 'PATCH', uri: 'test.rest', url: 'https://example.com/edited' })
+  expect(instance.saveState()).toStrictEqual({ method: 'PATCH', uri: 'test.rest', url: 'https://example.com/edited' })
   expect(getNodeByClass(instance.render(), 'RestClientError')).toBeUndefined()
 })

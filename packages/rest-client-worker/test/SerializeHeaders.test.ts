@@ -4,7 +4,7 @@ import * as SerializeHeaders from '../src/parts/SerializeHeaders/SerializeHeader
 test('serializeHeaders', async () => {
   const headers = new Headers()
   headers.set('key', 'value')
-  expect(SerializeHeaders.serializeHeaders(headers)).toEqual([
+  expect(SerializeHeaders.serializeHeaders(headers)).toStrictEqual([
     {
       key: 'key',
       value: 'value',
